@@ -1,0 +1,25 @@
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>
+    {{ title | escape }}
+    |
+    {{ site.name }}
+  </title>
+  <meta name="description" content="{{ description | escape }}">
+  <meta
+    name="robots"
+    content="{% if site.indexable and title != 'Page not found' %}index, follow{% else %}noindex, nofollow{% endif %}"
+  >
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ title | escape }}">
+  <meta property="og:description" content="{{ description | escape }}">
+  {% if site.origin != blank %}
+    <link rel="canonical" href="{{ site.origin | append: page.url | escape }}">
+    <meta property="og:url" content="{{ site.origin | append: page.url | escape }}">
+    <script type="application/ld+json">
+      {{ site.structuredData }}
+    </script>
+  {% endif %}
+  <script type="module" src="/assets/js/main.js"></script>
+</head>

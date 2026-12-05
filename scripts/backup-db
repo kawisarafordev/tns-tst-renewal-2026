@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
+umask 077
+dump=$(mktemp backups/wordpress-XXXXXXXX.sql)
+trap 'rm -f -- "$dump"' EXIT
+docker compose exec -T db sh -eu -c '
+  option_file=$(mktemp)
+  trap "rm -f -- \"\$option_file\"" EXIT
+  printf "[client]\nuser=%s\npassword=%s\n" "$MARIADB_USER" "$MARIADB_PASSWORD" > "$option_file"
+  mariadb-dump --defaults-extra-file="$option_file" --single-transaction --quick --skip-lock-tables     --default-character-set=utf8mb4 -- "$MARIADB_DATABASE"
+' > "$dump"
+test -s "$dump"
+trap - EXIT
+printf '%s\n' "$dump"

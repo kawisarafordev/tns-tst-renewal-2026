@@ -1,0 +1,11 @@
+---
+title: Contact
+description: Preview the contact form layout.
+permalink: /contact/index.html
+---
+<h1 class="text-4xl font-bold">Contact</h1>
+<p id="form-note" class="my-5">Form preview. Sending is unavailable.</p>
+<form aria-describedby="form-note" class="max-w-md space-y-4">
+  <div>{% render 'components/form-field', name: 'email', label: 'Email', type: 'email' %}</div>
+  <button type="button" disabled class="rounded bg-slate-200 px-4 py-2">Send message</button>
+</form>

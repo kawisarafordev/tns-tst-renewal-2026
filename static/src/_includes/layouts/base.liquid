@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+  {% render 'partials/head', title: title, description: description, site: site, page: page %}
+  <body class="min-h-screen flex flex-col">
+    <a href="#main" class="sr-only focus:not-sr-only focus:p-3">Skip to content</a>
+    {% render 'partials/header', page: page %}
+    <main id="main" tabindex="-1" class="mx-auto w-full max-w-5xl flex-1 px-5 py-12">
+      {% render 'components/breadcrumbs', title: title, page: page %}
+      {{ content }}
+    </main>
+    {% render 'partials/footer' %}
+  </body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "tns/php-qa",
+  "require-dev": {
+    "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+    "phpcompatibility/phpcompatibility-wp": "2.1.8",
+    "squizlabs/php_codesniffer": "3.13.6",
+    "wp-coding-standards/wpcs": "3.4.1"
+  },
+  "config": {
+    "allow-plugins": {
+      "dealerdirect/phpcodesniffer-composer-installer": true
+    },
+    "platform": {
+      "php": "8.3.0"
+    }
+  }
+}

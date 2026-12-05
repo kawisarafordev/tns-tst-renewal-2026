@@ -1,0 +1,18 @@
+<nav aria-label="Primary">
+  <ul class="flex flex-wrap gap-4">
+    {% assign links = 'Home|/,About|/about/,Contact|/contact/' | split: ',' %}
+    {% for link in links %}
+      {% assign item = link | split: '|' %}
+      <li>
+        <a
+          href="{{ item[1] }}"
+          {% if page.url == item[1] %}
+            aria-current="page" class="font-bold"
+          {% endif %}
+        >
+          {{- item[0] -}}
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+</nav>

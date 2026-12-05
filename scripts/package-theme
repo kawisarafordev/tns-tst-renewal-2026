@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
+python3 - <<'PY'
+from pathlib import Path
+from zipfile import ZipFile, ZIP_DEFLATED
+
+theme = Path("wordpress/wp-content/themes/tns-theme")
+archive = Path("backups/tns-theme.zip")
+extensions = {".php", ".css", ".js", ".json", ".png", ".jpg", ".jpeg", ".webp", ".avif", ".svg", ".woff2", ".mo", ".po", ".pot"}
+directories = {"inc", "assets", "template-parts", "page-templates", "languages", "acf-json"}
+with ZipFile(archive, "w", ZIP_DEFLATED) as package:
+    for path in sorted(theme.rglob("*")):
+        relative = path.relative_to(theme)
+        if not path.is_file() or path.suffix not in extensions or path.is_symlink():
+            continue
+        if any(part.startswith(".") or part in {"node_modules", "vendor"} for part in relative.parts):
+            continue
+        if len(relative.parts) == 1 or relative.parts[0] in directories:
+            package.write(path, Path(theme.name) / relative)
+
+print(f"{archive}: {archive.stat().st_size:,} bytes")
+PY

@@ -1,0 +1,47 @@
+:root {
+  --surface: #f8fafc;
+  --ink: #0f172a;
+  --focus: #1d4ed8;
+}
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font: 1rem/1.6 system-ui, sans-serif;
+}
+.site-header, .site-footer, main {
+  max-width: 64rem;
+  margin-inline: auto;
+  padding: 1.25rem;
+}
+.site-header, .site-header ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+}
+.site-header ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+img {
+  max-width: 100%;
+  height: auto;
+}
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+.screen-reader-text:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.screen-reader-text:focus {
+  display: inline-block;
+  padding: 0.5rem;
+}

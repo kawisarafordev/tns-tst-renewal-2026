@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
+if [[ ! -f .env ]]; then
+  umask 077
+  (
+    set -o noclobber
+    sed -e "s/change-local-db-password/$(openssl rand -hex 24)/" \
+        -e "s/change-local-root-password/$(openssl rand -hex 24)/" .env.example > .env
+  )
+fi
+docker compose up -d --build --wait
+docker compose exec -T wordpress sh -eu -c '
+  install -d -m 0755 -o www-data -g www-data wp-content/uploads wp-content/mu-plugins
+  test -e wp-content/mu-plugins/tns-local-mail.php ||
+    ln -s /opt/tns/local-mail.php wp-content/mu-plugins/tns-local-mail.php
+'
+if [[ ! -e wordpress/.htaccess ]]; then
+  (set -o noclobber; cat docker/wordpress/htaccess > wordpress/.htaccess)
+fi
+if scripts/wp core is-installed; then
+  exit 0
+fi
+wp_port=$(docker compose port wordpress 80)
+read -r -s -p 'Local WordPress admin password: ' wp_password
+printf '\n'
+[[ -n "$wp_password" ]]
+if ! printf '%s\n' "$wp_password" | scripts/wp core install --url="http://localhost:${wp_port##*:}" \
+  --title='TNS website prototype' --admin_user=tns-local --admin_email=admin@example.test \
+  --skip-email --prompt=admin_password >/dev/null 2>&1; then
+  printf '%s\n' "Local WordPress installation failed. Check service health and logs." >&2
+  exit 1
+fi
+unset wp_password
+scripts/wp option update blog_public 0
+scripts/wp theme activate tns-theme
+scripts/wp rewrite structure '/%postname%/'

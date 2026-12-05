@@ -1,0 +1,41 @@
+{
+  "name": "tns-website",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "26.14.0",
+    "npm": ">=11 <12"
+  },
+  "packageManager": "npm@11.21.3",
+  "scripts": {
+    "dev": "node scripts/dev.js",
+    "build": "npm run clean && eleventy && vite build",
+    "preview": "vite preview",
+    "clean": "node scripts/clean.js",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier . --write",
+    "format:check": "prettier . --check",
+    "test": "playwright test",
+    "test:functional": "playwright test --grep @functional",
+    "test:responsive": "playwright test --grep @responsive",
+    "test:seo": "playwright test --grep @seo",
+    "test:a11y": "playwright test --grep @a11y",
+    "test:performance": "playwright test --grep @performance",
+    "test:ui": "playwright test --ui",
+    "test:report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "3.1.8",
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.2",
+    "@shopify/prettier-plugin-liquid": "1.11.8",
+    "@tailwindcss/vite": "4.3.5",
+    "eslint": "10.16.0",
+    "lighthouse": "13.7.0",
+    "prettier": "3.10.2",
+    "tailwindcss": "4.3.5",
+    "vite": "8.4.1"
+  }
+}

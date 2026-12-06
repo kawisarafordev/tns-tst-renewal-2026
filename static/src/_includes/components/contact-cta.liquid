@@ -1,0 +1,18 @@
+<section id="contact" class="home-section contact-cta" aria-labelledby="contact-heading">
+  <div class="site-container contact-cta-content">
+    <div>
+      {% render 'components/section-heading', id: 'contact-heading', title: 'Contact Us', thai: 'ติดต่อเรา' %}
+      <p>Talk to us about your jig, fixture or component requirements.</p>
+      <p class="contact-cta-phones">
+        <a href="tel:{{ company.phone.number | escape }}">{{ company.phone.label | escape }}</a>,
+        <a href="tel:{{ company.mobile.number | escape }}">{{ company.mobile.label | escape }}</a>
+      </p>
+      <p>{{ company.hours | escape }}</p>
+    </div>
+    <div class="contact-cta-actions">
+      <a class="site-button site-button--outline" href="{{ company.contactUrl | escape }}">
+        Send an inquiry <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>

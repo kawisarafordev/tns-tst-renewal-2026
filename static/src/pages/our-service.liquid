@@ -1,0 +1,65 @@
+---
+title: Our Service
+description: Explore TNS-TST's industrial test fixtures, assembly jigs, automation systems, machinery design and custom parts.
+permalink: /our-service/index.html
+servicePage: true
+services:
+  - name: ICT fixtures and functional testers
+    thai: ฟิกซ์เจอร์ทดสอบวงจรและเครื่องทดสอบการทำงาน
+  - name: Assembly jigs and fixtures
+    thai: จิ๊กและฟิกซ์เจอร์สำหรับงานประกอบ
+  - name: Industrial automation systems
+    thai: ระบบอัตโนมัติสำหรับงานอุตสาหกรรม
+  - name: Machinery and product design
+    thai: ออกแบบเครื่องจักรและผลิตภัณฑ์
+  - name: Materials and equipment management
+    thai: จัดการวัสดุและอุปกรณ์
+  - name: Component sourcing and fabrication
+    thai: จัดหาและผลิตชิ้นส่วน
+  - name: Custom manufacturing to customer specifications
+    thai: ผลิตตามข้อกำหนดของลูกค้า
+---
+<div class="mb-(--section-gap-mobile) lg:mb-(--section-gap-desktop)">
+  <h1
+    class="text-(length:--font-size-h1-mobile) leading-(--line-height-h1) font-bold text-(--color-primary) lg:text-(length:--font-size-h1-desktop)"
+  >
+    Our Service
+  </h1>
+  <p class="font-semibold text-(--color-text-secondary)" lang="th">บริการของเรา</p>
+
+  <div class="mt-(--space-6) grid gap-(--space-3)">
+    <p>
+      TNS-TST supplies jigs, fixtures and parts for production lines. We develop ICT and bare-board test fixtures,
+      functional testers, router jigs and custom jigs.
+    </p>
+    <p lang="th">
+      ทีเอ็นเอส-ทีเอสที จัดหาจิ๊ก ฟิกซ์เจอร์ และชิ้นส่วนสำหรับสายการผลิต โดยพัฒนาฟิกซ์เจอร์ทดสอบวงจร (ICT) ฟิกซ์เจอร์ทดสอบแผ่นวงจรเปล่า
+      เครื่องทดสอบการทำงาน จิ๊กสำหรับเครื่องเราเตอร์ และจิ๊กเฉพาะงาน
+    </p>
+  </div>
+
+  <section class="mt-(--space-8)" aria-labelledby="capabilities-heading">
+    {% render 'components/section-heading',
+      id: 'capabilities-heading',
+      title: 'Engineering and manufacturing capabilities',
+      thai: 'งานวิศวกรรมและการผลิต'
+    %}
+    <ul class="grid list-disc gap-(--space-3) ps-(--space-6)">
+      {% for service in services %}
+        <li>
+          {{ service.name | escape }}
+          <span class="block text-(--color-text-secondary)" lang="th">{{ service.thai | escape }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+    <div class="mt-(--space-6) grid gap-(--space-3)">
+      <p>
+        We support manufacturers in Thailand across the electronics, electrical equipment, automotive, computer and
+        industrial parts sectors.
+      </p>
+      <p lang="th">เราสนับสนุนผู้ผลิตในประเทศไทยในอุตสาหกรรมอิเล็กทรอนิกส์ อุปกรณ์ไฟฟ้า ยานยนต์ คอมพิวเตอร์ และชิ้นส่วนอุตสาหกรรม</p>
+    </div>
+  </section>
+</div>
+
+{% render 'components/products-update', updates: home.updates %}

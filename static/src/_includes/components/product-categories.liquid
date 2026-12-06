@@ -1,0 +1,15 @@
+<section id="products" class="home-section home-section--muted" aria-labelledby="products-heading">
+  <div class="site-container">
+    {% render 'components/section-heading',
+      id: 'products-heading',
+      title: 'Our Products',
+      thai: 'ผลิตภัณฑ์ของเรา',
+      primary: primary
+    %}
+    <ul class="product-grid" role="list">
+      {% for product in categories %}
+        {% render 'components/product-card', product: product %}
+      {% endfor %}
+    </ul>
+  </div>
+</section>

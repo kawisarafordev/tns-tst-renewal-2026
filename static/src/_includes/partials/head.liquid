@@ -9,17 +9,32 @@
   <meta name="description" content="{{ description | escape }}">
   <meta
     name="robots"
-    content="{% if site.indexable and title != 'Page not found' %}index, follow{% else %}noindex, nofollow{% endif %}"
+    content="{% if site.indexable and noindex != true and title != 'Page not found' %}index, follow{% else %}noindex, nofollow{% endif %}"
   >
   <meta property="og:type" content="website">
   <meta property="og:title" content="{{ title | escape }}">
   <meta property="og:description" content="{{ description | escape }}">
+  {% if homepage %}
+    <meta property="og:site_name" content="TNS Technical Service (Thailand)">
+    <script type="application/ld+json">
+      {{ site.organization }}
+    </script>
+  {% endif %}
   {% if site.origin != blank %}
     <link rel="canonical" href="{{ site.origin | append: page.url | escape }}">
     <meta property="og:url" content="{{ site.origin | append: page.url | escape }}">
-    <script type="application/ld+json">
-      {{ site.structuredData }}
-    </script>
+    {% if homepage %}
+      <meta property="og:image" content="{{ site.socialImage | escape }}">
+      <meta property="og:image:alt" content="TNS Technical Service (Thailand) company logo">
+    {% else %}
+      <script type="application/ld+json">
+        {{ site.structuredData }}
+      </script>
+    {% endif %}
+  {% endif %}
+  {% if homepage %}
+    <link rel="preload" href="/assets/fonts/noto-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/noto-sans-thai.woff2" as="font" type="font/woff2" crossorigin>
   {% endif %}
   <script type="module" src="/assets/js/main.js"></script>
 </head>

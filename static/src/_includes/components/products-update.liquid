@@ -1,0 +1,32 @@
+<section id="updates" aria-labelledby="updates-heading">
+  {% render 'components/section-heading', id: 'updates-heading', title: 'Products Update', thai: 'อัปเดตผลิตภัณฑ์' %}
+  <div
+    class="product-updates splide"
+    aria-label="Recent products"
+    {% if updates.size > 1 %}
+      data-product-updates
+    {% endif %}
+  >
+    {% if updates.size > 1 %}
+      <div class="product-updates-controls splide__arrows">
+        <button type="button" class="site-button site-button--secondary splide__arrow splide__arrow--prev">
+          <span aria-hidden="true">←</span>
+        </button>
+        <button type="button" class="site-button site-button--secondary splide__arrow splide__arrow--next">
+          <span aria-hidden="true">→</span>
+        </button>
+        <button type="button" class="site-button site-button--secondary splide__toggle">
+          <span class="splide__toggle__play" aria-hidden="true">▶</span>
+          <span class="splide__toggle__pause" aria-hidden="true">Ⅱ</span>
+        </button>
+      </div>
+    {% endif %}
+    <div class="splide__track">
+      <ul class="splide__list{% if updates.size > 1 %} product-grid{% endif %}" role="list">
+        {% for update in updates %}
+          {% render 'components/product-update-card', product: update %}
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,10 @@
+<div class="section-heading">
+  {% if primary %}
+    <h1 id="{{ id | escape }}">{{ title | escape }}</h1>
+  {% else %}
+    <h2 id="{{ id | escape }}">{{ title | escape }}</h2>
+  {% endif %}
+  {% if thai %}
+    <p lang="th">{{ thai | escape }}</p>
+  {% endif %}
+</div>

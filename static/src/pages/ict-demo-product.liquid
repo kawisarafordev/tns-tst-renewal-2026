@@ -1,0 +1,33 @@
+---
+description: Fictional ICT and functional test equipment used in the static website prototype.
+productCategoryPage: true
+noindex: true
+pagination:
+  data: catalog.ict.demoProducts
+  size: 1
+  alias: product
+permalink: "{{ product.url }}index.html"
+eleventyComputed:
+  title: "{{ product.name }}"
+---
+{% if product.url == catalog.ict.featuredDemo.url %}
+  {% render 'components/product-detail',
+    product: product,
+    images: catalog.ict.featuredDemo.images,
+    related: catalog.ict.featuredDemo.related,
+    details: catalog.ict.featuredDemo.details,
+    contactUrl: company.contactUrl
+  %}
+  <div class="mt-(--section-gap-mobile) lg:mt-(--section-gap-desktop)">
+    {% render 'components/contact-cta', company: company %}
+  </div>
+{% else %}
+  <article class="grid justify-items-start gap-(--space-4)">
+    <h1 class="text-(length:--font-size-h1-mobile) leading-(--line-height-h1) font-bold text-(--color-primary)">
+      {{ product.name | escape }}
+    </h1>
+    <p>This fictional product is a sample for the ICT &amp; Function Test Fixture catalog.</p>
+    <p lang="th">รายการนี้เป็นสินค้าสมมติสำหรับทดสอบการแสดงผลในหมวดฟิกซ์เจอร์ทดสอบวงจรและอุปกรณ์ทดสอบการทำงาน</p>
+    <a class="site-button site-button--secondary" href="{{ catalog.ict.url | escape }}">Back to product list</a>
+  </article>
+{% endif %}

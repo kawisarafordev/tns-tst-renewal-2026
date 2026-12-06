@@ -1,0 +1,25 @@
+---
+productCategoryPage: true
+pagination:
+  data: catalog.categoryPages
+  size: 1
+  alias: categoryPage
+permalink: "{{ categoryPage.url }}index.html"
+eleventyComputed:
+  title: "{{ categoryPage.category.name }}{% if categoryPage.paginator.pageNumber > 0 %} – Page {{ categoryPage.paginator.pageNumber | plus: 1 }}{% endif %}"
+  description: "Browse {{ categoryPage.category.name }} products from TNS Technical Service (Thailand)."
+---
+<section aria-labelledby="product-category-heading">
+  {% render 'components/section-heading',
+    id: 'product-category-heading',
+    title: categoryPage.category.name,
+    thai: categoryPage.category.thai,
+    primary: true
+  %}
+  <ul class="product-grid" role="list">
+    {% for product in categoryPage.products %}
+      {% render 'components/product-card', product: product, heading_level: 2 %}
+    {% endfor %}
+  </ul>
+  {% render 'components/pagination', paginator: categoryPage.paginator %}
+</section>

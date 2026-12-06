@@ -1,0 +1,46 @@
+<div
+  class="hero splide"
+  {% if slides.size > 1 %}
+    data-hero-carousel
+  {% endif %}
+  role="region"
+  aria-label="Manufacturing and engineering gallery"
+>
+  {% if slides.size > 0 %}
+    <div class="splide__track">
+      <ul class="splide__list">
+        {% for slide in slides %}
+          <li class="splide__slide">
+            <img
+              src="{{ slide.src | escape }}"
+              width="{{ slide.width }}"
+              height="{{ slide.height }}"
+              alt="{{ slide.alt | default: '' | escape }}"
+              {% if forloop.first %}
+                fetchpriority="high"
+              {% else %}
+                fetchpriority="low" decoding="async"
+              {% endif %}
+            >
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+  <img
+    class="hero-logo"
+    src="{{ company.logo | escape }}"
+    width="1150"
+    height="280"
+    alt="{{ company.name | escape }}"
+  >
+  {% if slides.size > 1 %}
+    <div class="hero-controls">
+      <ul class="splide__pagination"></ul>
+      <button type="button" class="splide__toggle" aria-label="Pause slideshow">
+        <span class="splide__toggle__play" aria-hidden="true">▶</span>
+        <span class="splide__toggle__pause" aria-hidden="true">Ⅱ</span>
+      </button>
+    </div>
+  {% endif %}
+</div>

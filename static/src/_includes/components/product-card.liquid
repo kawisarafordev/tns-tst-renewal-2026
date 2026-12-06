@@ -1,0 +1,24 @@
+<li class="product-card{% if carousel_slide %} splide__slide{% endif %}">
+  <a href="{{ product.url | escape }}">
+    {% if product.image %}
+      <div class="product-card-image">
+        <img
+          src="{{ product.image.src | escape }}"
+          width="{{ product.image.width }}"
+          height="{{ product.image.height }}"
+          alt="{{ product.image.alt | escape }}"
+          loading="lazy"
+          decoding="async"
+        >
+      </div>
+    {% endif %}
+    <div class="product-card-label">
+      {% if heading_level == 2 %}
+        <h2>{{ product.name | escape }}</h2>
+      {% else %}
+        <h3>{{ product.name | escape }}</h3>
+      {% endif %}
+      <span aria-hidden="true">→</span>
+    </div>
+  </a>
+</li>

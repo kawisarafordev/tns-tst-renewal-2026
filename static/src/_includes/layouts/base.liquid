@@ -1,13 +1,45 @@
 <!doctype html>
 <html lang="en">
-  {% render 'partials/head', title: title, description: description, site: site, page: page %}
-  <body class="min-h-screen flex flex-col">
-    <a href="#main" class="sr-only focus:not-sr-only focus:p-3">Skip to content</a>
-    {% render 'partials/header', page: page %}
-    <main id="main" tabindex="-1" class="mx-auto w-full max-w-5xl flex-1 px-5 py-12">
-      {% render 'components/breadcrumbs', title: title, page: page %}
+  {% render 'partials/head',
+    title: title,
+    description: description,
+    site: site,
+    page: page,
+    homepage: homepage,
+    noindex: noindex
+  %}
+  <body class="min-h-screen flex flex-col{% if homepage %} home-page{% endif %}">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded focus:bg-(--surface) focus:px-4 focus:py-3 focus:text-(--ink)"
+    >
+      Skip to content / <span lang="th">ข้ามไปยังเนื้อหาหลัก</span>
+    </a>
+    {% if homepage
+      or contactPage
+      or servicePage
+      or productsPage
+      or productCategoryPage
+      or notFoundPage
+      or contactThanksPage
+    -%}
+      {%- assign branded = true -%}
+    {%- endif %}
+    {% render 'partials/header', page: page, branded: branded, company: company, categories: home.categories %}
+    <main
+      id="main"
+      tabindex="-1"
+      class="flex-1 {% if homepage or productsPage %}w-full{% elsif branded %}site-container py-12{% else %}mx-auto w-full max-w-5xl px-5 py-12{% endif %}"
+    >
+      {% unless homepage or productsPage or notFoundPage or contactThanksPage %}
+        {% if productCategoryPage %}
+          {% assign breadcrumbProductsUrl = company.productsUrl %}
+        {% endif %}
+        {% render 'components/breadcrumbs', title: title, page: page, productsUrl: breadcrumbProductsUrl %}
+      {% endunless %}
       {{ content }}
     </main>
-    {% render 'partials/footer' %}
+    {% render 'partials/footer', branded: branded, company: company, categories: home.categories %}
+    {% if homepage %}{% render 'components/back-to-top' %}{% endif %}
   </body>
 </html>

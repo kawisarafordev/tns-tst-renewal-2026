@@ -1,0 +1,41 @@
+/* See design.md sections 5–7 for design tokens, components, and accessibility. */
+
+/* Current prototype tokens. Apply proposed design values after approval. */
+:root {
+  --surface: #f8fafc;
+  --ink: #0f172a;
+  --focus: #1d4ed8;
+}
+
+html {
+  font-family: "Noto Sans", "Noto Sans Thai", system-ui, sans-serif;
+}
+
+body {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    /* Avoid intermediate dimensions when carousels measure responsive layouts. */
+    transition-duration: 0s !important;
+  }
+}

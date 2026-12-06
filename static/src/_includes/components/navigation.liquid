@@ -1,18 +1,91 @@
-<nav aria-label="Primary">
-  <ul class="flex flex-wrap gap-4">
-    {% assign links = 'Home|/,About|/about/,Contact|/contact/' | split: ',' %}
-    {% for link in links %}
-      {% assign item = link | split: '|' %}
+{% if branded %}
+  <nav id="primary-navigation" class="site-container" aria-label="Primary">
+    <ul>
       <li>
         <a
-          href="{{ item[1] }}"
-          {% if page.url == item[1] %}
-            aria-current="page" class="font-bold"
+          href="/"
+          {% if page.url == '/' %}
+            aria-current="page"
+          {% endif %}
+          >Home</a
+        >
+      </li>
+      <li class="product-navigation">
+        <a
+          href="{{ company.productsUrl | escape }}"
+          {% if page.url == company.productsUrl %}
+            aria-current="page"
           {% endif %}
         >
-          {{- item[0] -}}
+          Our Products
+        </a>
+        {% if categories.size > 0 %}
+          <details class="product-navigation-disclosure" data-product-navigation>
+            <summary aria-label="Product categories">
+              <svg
+                viewBox="0 0 24 24"
+                width="24"
+                height="24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </summary>
+            <ul class="product-navigation-links" role="list">
+              {% for category in categories %}
+                <li>
+                  <a href="{{ category.url | escape }}">{{ category.name | escape }}</a>
+                </li>
+              {% endfor %}
+            </ul>
+          </details>
+        {% endif %}
+      </li>
+      <li>
+        <a
+          href="{{ company.serviceUrl | escape }}"
+          {% if page.url == company.serviceUrl %}
+            aria-current="page"
+          {% endif %}
+        >
+          Our Service
         </a>
       </li>
-    {% endfor %}
-  </ul>
-</nav>
+      <li>
+        <a
+          href="{{ company.contactUrl | escape }}"
+          {% if page.url == company.contactUrl %}
+            aria-current="page"
+          {% endif %}
+        >
+          Contact Us
+        </a>
+      </li>
+    </ul>
+    <div class="mobile-navigation-contact">
+      {% render 'components/header-phone-links', company: company, in_mobile_menu: true %}
+    </div>
+  </nav>
+{% else %}
+  <nav aria-label="Primary">
+    <ul class="flex flex-wrap gap-4">
+      {% assign links = 'Home|/,About|/about/,Contact|/contact/' | split: ',' %}
+      {% for link in links %}
+        {% assign item = link | split: '|' %}
+        <li>
+          <a
+            href="{{ item[1] }}"
+            {% if page.url == item[1] %}
+              aria-current="page" class="font-bold"
+            {% endif %}
+          >
+            {{- item[0] -}}
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </nav>
+{% endif %}

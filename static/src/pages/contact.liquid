@@ -1,11 +1,220 @@
 ---
-title: Contact
-description: Preview the contact form layout.
+title: Contact Us
+description: Contact TNS Technical Service (Thailand) for product inquiries, office details, and directions.
 permalink: /contact/index.html
+contactPage: true
+mapLocations:
+  - name: Head office
+    thaiName: สำนักงานใหญ่
+    coordinates: "13.5881563,100.7044176"
+  - name: Factory
+    thaiName: โรงงาน
+    coordinates: "13.5239349,100.6712795"
+inquiryCategories:
+  - ICT & Function Test Fixture
+  - Assembly Jig & Fixture
+  - Router & Coating Jig
+  - Solder Pallet Jig
+  - Support Jig
+  - Machine & Laser Parts
+  - Others
+departmentEmails:
+  - label: Accounting
+    email: nichapha@tns-tst.co.th
+  - label: Purchasing
+    email: sirinat@tns-tst.co.th
+  - label: Sales
+    email: thaksakorn@tns-tst.co.th
 ---
-<h1 class="text-4xl font-bold">Contact</h1>
-<p id="form-note" class="my-5">Form preview. Sending is unavailable.</p>
-<form aria-describedby="form-note" class="max-w-md space-y-4">
-  <div>{% render 'components/form-field', name: 'email', label: 'Email', type: 'email' %}</div>
-  <button type="button" disabled class="rounded bg-slate-200 px-4 py-2">Send message</button>
-</form>
+<div class="contact-page">
+  <h1>Contact Us <span lang="th">ติดต่อเรา</span></h1>
+  <div class="contact-page-grid">
+    <section aria-labelledby="inquiry-title">
+      <h2 id="inquiry-title">Product inquiry</h2>
+      <div id="form-note">
+        <p>
+          Try this form to preview the confirmation page. To send a message to our team, use the
+          <a href="{{ company.inquiryUrl | escape }}">online inquiry form</a>.
+        </p>
+        <p lang="th">แบบฟอร์มนี้ใช้ทดลองดูหน้ายืนยัน หากต้องการส่งข้อความถึงทีมงาน ให้ใช้แบบฟอร์มสอบถามออนไลน์</p>
+      </div>
+      <form
+        action="/contact-thanks/"
+        method="post"
+        aria-describedby="form-note"
+        class="contact-form"
+        data-contact-preview
+      >
+        <div>
+          {% render 'components/form-field',
+            name: 'name',
+            label: 'Name (required)',
+            type: 'text',
+            autocomplete: 'name',
+            required: true
+          %}
+        </div>
+        <div>
+          {% render 'components/form-field',
+            name: 'company',
+            label: 'Company name',
+            type: 'text',
+            autocomplete: 'organization'
+          %}
+        </div>
+        <div>
+          {% render 'components/form-field',
+            name: 'address',
+            label: 'Address',
+            type: 'text',
+            autocomplete: 'street-address'
+          %}
+        </div>
+        <div>
+          {% render 'components/form-field',
+            name: 'phone',
+            label: 'Phone (required)',
+            type: 'tel',
+            autocomplete: 'tel',
+            required: true
+          %}
+        </div>
+        <div>
+          {% render 'components/form-field',
+            name: 'email',
+            label: 'Email (required)',
+            type: 'email',
+            autocomplete: 'email',
+            required: true
+          %}
+        </div>
+        <div>{% render 'components/form-field', name: 'line-id', label: 'LINE ID', type: 'text' %}</div>
+        <div>
+          {% render 'components/form-field',
+            name: 'subject',
+            label: 'Subject (required)',
+            type: 'text',
+            required: true
+          %}
+        </div>
+        <fieldset>
+          <legend>Product categories</legend>
+          {% for category in inquiryCategories %}
+            <label class="contact-option">
+              <input type="checkbox" name="category" value="{{ category | escape }}">
+              {{ category | escape }}
+            </label>
+          {% endfor %}
+        </fieldset>
+        <div>{% render 'components/form-field', name: 'product-model', label: 'Product model', type: 'text' %}</div>
+        <div>
+          <label for="message">Message (required)</label>
+          <textarea id="message" name="message" rows="5" required></textarea>
+        </div>
+        <button type="submit" disabled class="site-button site-button--secondary">Send message</button>
+      </form>
+    </section>
+
+    <div class="contact-details">
+      <section aria-labelledby="office-title">
+        <h2 id="office-title">Head office <span lang="th">สำนักงานใหญ่</span></h2>
+        <address>
+          <p>{{ company.name | escape }}</p>
+          <p>{{ company.address | escape }}</p>
+          <p lang="th">{{ company.thaiName | escape }}</p>
+          <p lang="th">{{ company.thaiAddress | escape }}</p>
+        </address>
+        <p>
+          Tel / Fax <a href="tel:{{ company.phone.number | escape }}">{{ company.phone.label | escape }}</a>
+        </p>
+        <p>
+          Mobile <a href="tel:{{ company.mobile.number | escape }}">{{ company.mobile.label | escape }}</a>
+        </p>
+        <p>{{ company.hours | escape }}</p>
+        <p>Tax ID 0115557008658</p>
+      </section>
+
+      <section aria-labelledby="email-title">
+        <h2 id="email-title">Email</h2>
+        <ul role="list">
+          <li>
+            General inquiries <a href="mailto:{{ company.email | escape }}">{{ company.email | escape }}</a>
+          </li>
+          {% for department in departmentEmails %}
+            <li>
+              {{ department.label | escape }}
+              <a href="mailto:{{ department.email | escape }}">{{ department.email | escape }}</a>
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+
+      <section aria-labelledby="directions-title">
+        <h2 id="directions-title">Office and factory directions <span lang="th">แผนที่</span></h2>
+        <p lang="th">โรงงาน 888/117–118 หมู่ 3 โครงการทรัพย์รุ่งเรืองบางปู ต.บางปูใหม่ อ.เมืองสมุทรปราการ จ.สมุทรปราการ 10280</p>
+        <p>
+          <a href="https://www.tns-tst.co.th/wp-content/uploads/2018/11/2018-TNS-map.pdf">
+            Office and factory map (PDF)
+            <svg
+              class="contact-link-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+              <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+              <path d="M10 9H8" />
+              <path d="M16 13H8" />
+              <path d="M16 17H8" />
+            </svg>
+          </a>
+        </p>
+        <div class="contact-map-stack">
+          {% for location in mapLocations %}
+            {% assign mapUrl = 'https://www.google.com/maps?q=' | append: location.coordinates %}
+            <section aria-labelledby="contact-map-title-{{ forloop.index }}">
+              <h3 id="contact-map-title-{{ forloop.index }}">
+                {{ location.name | escape }} map <span lang="th">{{ location.thaiName | escape }}</span>
+              </h3>
+              <p>
+                <a href="{{ mapUrl | escape }}">
+                  Open {{ location.name | downcase | escape }} in Google Maps
+                  <svg
+                    class="contact-link-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path d="M21 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h6" />
+                    <path d="m21 3-9 9" />
+                    <path d="M15 3h6v6" />
+                  </svg>
+                </a>
+              </p>
+              <div data-map-embed>
+                <template>
+                  <iframe
+                    src="{{ mapUrl | append: '&output=embed' | escape }}"
+                    title="{{ location.name | escape }} location on Google Maps"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen
+                  ></iframe>
+                </template>
+              </div>
+            </section>
+          {% endfor %}
+        </div>
+      </section>
+    </div>
+  </div>
+</div>

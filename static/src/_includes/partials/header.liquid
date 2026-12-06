@@ -1,6 +1,24 @@
-<header class="border-b border-slate-300">
-  <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-5 py-4">
-    <a href="/" class="font-bold text-xl">TNS</a>
-    {% render 'components/navigation', page: page %}
-  </div>
-</header>
+{% if branded %}
+  <header class="site-header" data-site-header>
+    <div class="site-container site-header-brand">
+      <a href="/" class="brand-link" data-back-to-top-target>
+        <img src="{{ company.logo | escape }}" width="1150" height="280" alt="{{ company.name | escape }}">
+      </a>
+      <div class="header-contact">
+        {% render 'components/header-phone-links', company: company %}
+        <p>{{ company.hours | escape }}</p>
+      </div>
+      {% render 'components/mobile-navigation' %}
+    </div>
+    <div class="site-navigation">
+      {% render 'components/navigation', page: page, branded: branded, company: company, categories: categories %}
+    </div>
+  </header>
+{% else %}
+  <header class="border-b border-slate-300">
+    <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-5 py-4">
+      <a href="/" class="font-bold text-xl">TNS</a>
+      {% render 'components/navigation', page: page %}
+    </div>
+  </header>
+{% endif %}

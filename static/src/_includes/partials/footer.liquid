@@ -1,3 +1,63 @@
-<footer class="border-t border-slate-300">
-  <p class="mx-auto max-w-5xl px-5 py-4">TNS website prototype</p>
-</footer>
+{% if branded %}
+  <footer class="site-footer">
+    <div class="site-container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-company-name">
+            <p lang="en">{{ company.name | escape }}</p>
+            <p lang="th">{{ company.thaiName | escape }}</p>
+          </div>
+          <address>
+            <p>{{ company.address | escape }}</p>
+            <p lang="th">{{ company.thaiAddress | escape }}</p>
+          </address>
+          <div class="footer-contact">
+            <h2>Contact</h2>
+            <ul role="list">
+              <li>
+                <a href="tel:{{ company.phone.number | escape }}">{{ company.phone.label | escape }}</a>
+              </li>
+              <li>
+                <a href="tel:{{ company.mobile.number | escape }}">{{ company.mobile.label | escape }}</a>
+              </li>
+              <li>
+                <a href="mailto:{{ company.email | escape }}">{{ company.email | escape }}</a>
+              </li>
+              <li>{{ company.hours | escape }}</li>
+            </ul>
+          </div>
+        </div>
+        <nav aria-label="Footer">
+          <h2>Explore</h2>
+          <ul>
+            <li><a href="/#company">Company</a></li>
+            <li><a href="{{ company.serviceUrl | escape }}">Our Service</a></li>
+            <li><a href="{{ company.contactUrl | escape }}">Contact Us</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="footer-products-heading">
+          <h2 id="footer-products-heading">
+            <a href="{{ company.productsUrl | escape }}">Our Products</a>
+          </h2>
+          {% if categories.size > 0 %}
+            <ul role="list">
+              {% for category in categories %}
+                <li>
+                  <a href="{{ category.url | escape }}">{{ category.name | escape }}</a>
+                </li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </nav>
+      </div>
+      <p class="footer-copyright">
+        © {{ company.copyrightYear }}
+        {{ company.name | escape }}
+      </p>
+    </div>
+  </footer>
+{% else %}
+  <footer class="border-t border-slate-300">
+    <p class="mx-auto max-w-5xl px-5 py-4">TNS website prototype</p>
+  </footer>
+{% endif %}

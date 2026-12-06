@@ -1,0 +1,36 @@
+{% if paginator.hrefs.size > 1 %}
+  <nav aria-label="Product list pagination" class="mt-(--space-8)">
+    <ul class="flex flex-wrap items-center justify-center gap-(--space-2)" role="list">
+      {% if paginator.href.previous %}
+        <li>
+          <a class="site-button site-button--secondary" href="{{ paginator.href.previous | escape }}" rel="prev">
+            Previous
+          </a>
+        </li>
+      {% endif %}
+      {% for href in paginator.hrefs %}
+        <li>
+          {% if forloop.index0 == paginator.pageNumber %}
+            <span class="site-button" aria-current="page">
+              <span class="sr-only">Page </span>
+              {{- forloop.index -}}
+            </span>
+          {% else %}
+            <a
+              class="site-button site-button--secondary"
+              href="{{ href | escape }}"
+              aria-label="Page {{ forloop.index }}"
+            >
+              {{- forloop.index -}}
+            </a>
+          {% endif %}
+        </li>
+      {% endfor %}
+      {% if paginator.href.next %}
+        <li>
+          <a class="site-button site-button--secondary" href="{{ paginator.href.next | escape }}" rel="next">Next</a>
+        </li>
+      {% endif %}
+    </ul>
+  </nav>
+{% endif %}

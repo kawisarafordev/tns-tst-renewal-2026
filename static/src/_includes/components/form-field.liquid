@@ -3,5 +3,11 @@
   id="{{ name | escape }}"
   name="{{ name | escape }}"
   type="{{ type | escape }}"
+  {% if autocomplete %}
+    autocomplete="{{ autocomplete | escape }}"
+  {% endif %}
+  {% if required %}
+    required
+  {% endif %}
   class="mt-1 w-full rounded border border-slate-500 p-2"
 >

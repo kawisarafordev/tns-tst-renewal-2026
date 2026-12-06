@@ -1,0 +1,87 @@
+/* Proposed design tokens from design.md sections 5.1–5.4. Pending approval. */
+
+:root {
+  /* Semantic colors */
+  --color-primary: #002060;
+  --color-primary-dark: #181f60;
+  --color-accent: #ee1d29;
+  --color-link: #005b92;
+  --color-danger: #b91c26;
+  --color-text: #333333;
+  --color-text-secondary: #666666;
+  --color-text-inverse: #ffffff;
+  --color-bg: #fcfcfc;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f2f4f7;
+  --color-border: #cccccc;
+  --color-border-control: #767676;
+  --color-nav: #343538;
+  --color-footer: #2f3033;
+  --color-footer-text: #cccccc;
+  --color-focus: #005b92;
+
+  /* Typography */
+  --font-family-primary: "Noto Sans", "Noto Sans Thai", system-ui, sans-serif;
+  --font-family-alternate: "Lato", sans-serif;
+  --font-size-h1-mobile: 2rem;
+  --font-size-h1-desktop: 3rem;
+  --font-weight-h1: 700;
+  --line-height-h1: 1.25;
+  --font-size-h2-mobile: 1.75rem;
+  --font-size-h2-desktop: 2.25rem;
+  --font-weight-h2: 600;
+  --line-height-h2: 1.35;
+  --font-size-h3-mobile: 1.375rem;
+  --font-size-h3-desktop: 1.5rem;
+  --font-weight-h3: 600;
+  --line-height-h3: 1.4;
+  --font-size-h4-mobile: 1.125rem;
+  --font-size-h4-desktop: 1.25rem;
+  --font-weight-h4: 600;
+  --line-height-h4: 1.5;
+  --font-size-body: 1rem;
+  --font-weight-body: 400;
+  --line-height-body: 1.7;
+  --font-size-control: 1rem;
+  --font-weight-control: 500;
+  --line-height-control: 1.5;
+  --font-size-caption: 0.875rem;
+  --font-weight-caption: 400;
+  --line-height-caption: 1.6;
+
+  /* Spacing and layout */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --layout-max-width: 1200px;
+  --gutter-mobile: var(--space-4);
+  --gutter-tablet: var(--space-6);
+  --gutter-desktop: var(--space-8);
+  --section-gap-mobile: var(--space-12);
+  --section-gap-desktop: 80px;
+  --card-gap-mobile: var(--space-4);
+  --card-gap-desktop: var(--space-6);
+  --product-grid-columns-mobile: 1;
+  --product-grid-columns-tablet: 2;
+  --product-grid-columns-desktop: 4;
+  --hero-aspect-ratio-desktop: 2 / 1;
+  --product-card-image-aspect-ratio: 4 / 3;
+
+  /* Component dimensions and motion */
+  --radius-small: 4px;
+  --radius-control: 8px;
+  --radius-large: 12px;
+  --control-min-height: var(--space-12);
+  --control-padding: var(--space-3);
+  --button-padding-inline: var(--space-6);
+  --control-border-width: 1px;
+  --icon-size: var(--space-6);
+  --transition-duration-min: 160ms;
+  --transition-duration-max: 240ms;
+}

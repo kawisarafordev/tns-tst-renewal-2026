@@ -1,0 +1,121 @@
+.contact-page {
+  color: var(--color-text);
+  line-height: var(--line-height-body);
+}
+
+.contact-page h1,
+.contact-page h2,
+.contact-map-stack h3 {
+  color: var(--color-primary);
+}
+
+.contact-page h1 {
+  margin-block-end: var(--space-6);
+  font-size: var(--font-size-h1-mobile);
+  font-weight: var(--font-weight-h1);
+  line-height: var(--line-height-h1);
+}
+
+.contact-page h2 {
+  margin-block-end: var(--space-2);
+  font-size: var(--font-size-h3-mobile);
+  font-weight: var(--font-weight-h3);
+  line-height: var(--line-height-h3);
+}
+
+.contact-page :is(h1, h2, h3) span {
+  display: block;
+  font-size: var(--font-size-body);
+}
+
+.contact-page-grid,
+.contact-details,
+.contact-form {
+  display: grid;
+  align-content: start;
+  gap: var(--space-6);
+}
+
+.contact-page-grid {
+  gap: var(--space-12);
+}
+
+.contact-map-stack {
+  display: grid;
+  gap: var(--space-6);
+  margin-block-start: var(--space-6);
+}
+
+.contact-map-stack h3 {
+  font-size: var(--font-size-h4-mobile);
+  font-weight: var(--font-weight-h4);
+  line-height: var(--line-height-h4);
+}
+
+.contact-map-stack [data-map-pending],
+.contact-map-stack iframe {
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  margin-block-start: var(--space-2);
+  border-radius: var(--radius-control);
+  background: var(--color-surface-muted);
+}
+
+.contact-page address {
+  margin-block-end: var(--space-2);
+  font-style: normal;
+}
+
+.contact-page a {
+  color: var(--color-link);
+  overflow-wrap: anywhere;
+}
+
+.contact-link-icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: text-bottom;
+}
+
+.contact-form {
+  gap: var(--space-4);
+  margin-block-start: var(--space-4);
+}
+
+.contact-form label,
+.contact-form legend {
+  font-weight: var(--font-weight-control);
+}
+
+.contact-form :is(input:not([type="checkbox"]), textarea) {
+  display: block;
+  width: 100%;
+  min-height: var(--control-min-height);
+  margin-block-start: var(--space-1);
+  padding: var(--control-padding);
+  border: var(--control-border-width) solid var(--color-border-control);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+}
+
+.contact-option {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.contact-form button {
+  justify-self: start;
+  cursor: default;
+}
+
+@media (min-width: 768px) {
+  .contact-page-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contact-page h1 {
+    font-size: var(--font-size-h1-desktop);
+  }
+}

@@ -1,8 +1,38 @@
 ---
-title: Home
-description: TNS website prototype home.
+title: Industrial jigs, test fixtures and precision parts
+description: TNS Technical Service (Thailand) designs, fabricates, assembles and services custom equipment for electronics and automotive manufacturing.
 permalink: /index.html
+homepage: true
 ---
-<h1 class="text-4xl font-bold">TNS website prototype</h1>
-<p class="my-5" lang="th">ตัวอย่างเว็บไซต์สำหรับใช้พัฒนาโครงการ TNS</p>
-{% render 'components/button', href: '/about/', label: 'About the prototype' %}
+{% render 'components/hero-carousel', slides: home.slides, company: company %}
+
+<section id="company" class="home-section" aria-labelledby="company-name">
+  <div class="site-container company-intro">
+    <div>
+      <h1 id="company-name">{{ company.name | escape }}</h1>
+      <p class="company-thai-name" lang="th">{{ company.thaiName | escape }}</p>
+    </div>
+    <div class="company-overview">
+      <p>
+        Established in 2014 near Bangkok, TNS-TST designs, fabricates, assembles and services custom equipment for
+        electronics and automotive manufacturers.
+      </p>
+      <!-- Thai overview translated for owner review. -->
+      <p lang="th">
+        ทีเอ็นเอส-ทีเอสที ก่อตั้งขึ้นเมื่อปี พ.ศ. 2557 ในเขตปริมณฑลของกรุงเทพฯ ให้บริการออกแบบ ผลิต ประกอบ
+        และดูแลอุปกรณ์เฉพาะตามความต้องการของลูกค้าในอุตสาหกรรมอิเล็กทรอนิกส์และยานยนต์
+      </p>
+      <a class="site-button site-button--secondary" href="{{ company.serviceUrl | escape }}">
+        Explore our services <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+{% render 'components/product-categories', categories: home.categories %}
+
+<div class="site-container home-section">
+  {% render 'components/products-update', updates: home.updates %}
+</div>
+
+{% render 'components/contact-cta', company: company %}

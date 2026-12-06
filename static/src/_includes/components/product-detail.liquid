@@ -1,0 +1,76 @@
+<article aria-labelledby="product-title">
+  <div class="grid gap-(--space-8) md:grid-cols-2 lg:gap-(--space-12)">
+    {% render 'components/product-gallery', images: images %}
+    <div>
+      {% render 'components/section-heading',
+        id: 'product-title',
+        title: product.name,
+        thai: 'รายละเอียดสินค้าตัวอย่าง',
+        primary: true
+      %}
+      <div class="mb-(--space-6) grid gap-(--space-6) leading-(--line-height-body)">
+        <section aria-labelledby="product-overview">
+          <h2
+            id="product-overview"
+            class="mb-(--space-2) text-(length:--font-size-h3-mobile) font-semibold text-(--color-primary)"
+          >
+            Overview <span lang="th" class="block text-base">ภาพรวมสินค้า</span>
+          </h2>
+          <p>{{ details.overview.en | escape }}</p>
+          <p lang="th" class="mt-(--space-2)">{{ details.overview.th | escape }}</p>
+        </section>
+        <section aria-labelledby="product-applications">
+          <h2
+            id="product-applications"
+            class="mb-(--space-2) text-(length:--font-size-h3-mobile) font-semibold text-(--color-primary)"
+          >
+            Applications <span lang="th" class="block text-base">การใช้งาน</span>
+          </h2>
+          <ul class="grid list-disc gap-(--space-2) ps-(--space-6)">
+            {% for application in details.applications %}
+              <li>
+                {{ application.en | escape }}
+                <span lang="th" class="block">{{ application.th | escape }}</span>
+              </li>
+            {% endfor %}
+          </ul>
+        </section>
+        <section aria-labelledby="product-specifications">
+          <h2
+            id="product-specifications"
+            class="mb-(--space-2) text-(length:--font-size-h3-mobile) font-semibold text-(--color-primary)"
+          >
+            Specifications <span lang="th" class="block text-base">ข้อมูลจำเพาะ</span>
+          </h2>
+          <dl class="divide-y divide-(--color-border) border-y border-(--color-border)">
+            {% for specification in details.specifications %}
+              <div class="grid gap-(--space-1) py-(--space-2) sm:grid-cols-2 sm:gap-(--space-3)">
+                <dt class="font-semibold">
+                  {{ specification.label.en | escape }}
+                  <span lang="th" class="block">{{ specification.label.th | escape }}</span>
+                </dt>
+                <dd>
+                  {{ specification.value.en | escape }}
+                  <span lang="th" class="block">{{ specification.value.th | escape }}</span>
+                </dd>
+              </div>
+            {% endfor %}
+          </dl>
+        </section>
+      </div>
+      <a href="{{ contactUrl | escape }}" class="site-button"> Contact Us <span lang="th">ติดต่อเรา</span> </a>
+    </div>
+  </div>
+  <section class="mt-(--section-gap-mobile) lg:mt-(--section-gap-desktop)" aria-labelledby="related-products-title">
+    {% render 'components/section-heading',
+      id: 'related-products-title',
+      title: 'Related Products',
+      thai: 'สินค้าที่เกี่ยวข้อง'
+    %}
+    <ul class="product-grid" role="list">
+      {% for item in related %}
+        {% render 'components/product-card', product: item %}
+      {% endfor %}
+    </ul>
+  </section>
+</article>

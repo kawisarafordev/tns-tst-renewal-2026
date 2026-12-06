@@ -1,0 +1,51 @@
+<section class="product-gallery" aria-label="Product images" data-product-gallery>
+  {% assign mainImage = images.first %}
+  <img
+    class="product-gallery-main"
+    data-gallery-main
+    src="{{ mainImage.src | escape }}"
+    width="800"
+    height="800"
+    alt="{{ mainImage.alt | escape }}"
+  >
+  <ul id="product-thumbnails" class="product-gallery-thumbnails" role="list" data-gallery-thumbnails>
+    {% for image in images %}
+      <li>
+        <a
+          href="{{ image.src | escape }}"
+          data-gallery-thumbnail
+          data-image-alt="{{ image.alt | escape }}"
+          aria-label="View product image {{ forloop.index }}"
+          {% if forloop.first %}
+            aria-current="true"
+          {% endif %}
+        >
+          <img src="{{ image.thumbnail | escape }}" width="160" height="160" alt="" loading="lazy">
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+  {% if images.size > 5 %}
+    <div class="product-gallery-controls" hidden data-gallery-controls>
+      <button
+        type="button"
+        class="site-button site-button--secondary"
+        aria-label="Previous thumbnails"
+        aria-controls="product-thumbnails"
+        data-gallery-prev
+        disabled
+      >
+        <span aria-hidden="true">←</span>
+      </button>
+      <button
+        type="button"
+        class="site-button site-button--secondary"
+        aria-label="Next thumbnails"
+        aria-controls="product-thumbnails"
+        data-gallery-next
+      >
+        <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  {% endif %}
+</section>

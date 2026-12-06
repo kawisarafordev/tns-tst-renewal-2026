@@ -2,7 +2,27 @@
 title: Page not found
 description: The requested page could not be found.
 permalink: /404.html
+notFoundPage: true
+noindex: true
 ---
-<h1 class="text-4xl font-bold">Page not found</h1>
-<p class="my-5">The requested page is unavailable.</p>
-{% render 'components/button', href: '/', label: 'Return home' %}
+<section
+  class="home-section home-section--muted rounded-(--radius-large) px-(--space-4) text-center sm:px-(--space-8)"
+  aria-labelledby="not-found-title"
+>
+  {% render 'components/section-heading',
+    id: 'not-found-title',
+    title: '404 — Page not found',
+    thai: 'ไม่พบหน้าที่คุณต้องการ',
+    primary: true
+  %}
+  <div class="grid gap-(--space-2) text-(--color-text-secondary) leading-(--line-height-body)">
+    <p>The page may have moved, or the address may be incorrect.</p>
+    <p lang="th">หน้านี้อาจถูกย้าย หรือที่อยู่เว็บอาจไม่ถูกต้อง</p>
+  </div>
+  <div class="mt-(--space-6) flex flex-wrap justify-center gap-(--space-3)">
+    <a href="/" class="site-button">Return home <span lang="th">กลับหน้าแรก</span></a>
+    <a href="{{ company.productsUrl | escape }}" class="site-button site-button--secondary">
+      Browse products <span lang="th">ดูสินค้า</span>
+    </a>
+  </div>
+</section>
